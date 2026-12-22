@@ -1,6 +1,6 @@
 // خزنة أعمالي: تعمل دون إنترنت. Design Wail Elzain
 // تحذف ذاكرتها القديمة فقط، ولا تلمس ذاكرة التطبيقات الأخرى على نفس النطاق.
-const C='wzk-v1',F='wzk-fonts',CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='wzk-v2',F='wzk-fonts',CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('wzk-')&&x!==C&&x!==F).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
